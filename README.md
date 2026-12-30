@@ -1,238 +1,229 @@
-AVA-AI_MODEL-2
+AVA-AI — Alpha Von Antaraxia
 
-Machine Learning | Financial Time-Series Forecasting | Quantitative Research
+Experimental Stock Forecasting and Machine Learning System
 
-AVA-AI_MODEL-2 is a machine-learning research project focused on financial time-series analysis and stock-price forecasting.
+AVA-AI (Alpha Von Antaraxia AI) is an experimental machine-learning project focused on financial time-series analysis and stock return forecasting.
 
-The project explores how historical market data, feature engineering and machine-learning models can be used to investigate patterns in financial markets and generate forecasts across multiple time horizons.
+The project explores how machine-learning models can identify patterns in historical market data, generate return predictions across different time horizons, and evaluate their predictive performance through structured, leakage-conscious testing.
 
-It builds upon the earlier AVA-AI_MODEL-1 project, with an emphasis on improving the forecasting pipeline, experimentation and evaluation methodology.
+Built as an independent research and engineering project, AVA-AI combines data processing, feature engineering, Random Forest regression, model evaluation, prediction infrastructure, and an interactive application interface.
 
-«This is an educational and research project. Financial markets are inherently uncertain, and model predictions are not guaranteed future prices or financial advice.»
-
----
-
-1. Project Timeline
-
-Version| Development
-AVA-AI_MODEL-1| September–December 2025
-AVA-AI_MODEL-2| Development began around April 2026
-GitHub publication| September 2026
+The goal is not to claim that stock markets can be predicted reliably, but to investigate how well machine-learning models can learn and generalize from historical financial data.
 
 ---
 
-2. Project Objectives
+Project Overview
 
-The main objectives are:
+AVA-AI currently has two major development stages:
 
-- Retrieve historical stock-market data.
-- Clean and process financial time-series datasets.
-- Engineer features from historical market information.
-- Develop machine-learning forecasting models.
-- Evaluate models using historical testing.
-- Visualize historical data and model predictions.
-- Investigate forecasting performance across different horizons.
-- Build an expandable architecture supporting multiple stocks.
-
----
-
-3. Research Scope
-
-The initial research focuses on publicly traded companies, including:
-
-Company| Ticker
-Apple| AAPL
-Microsoft| MSFT
-Alphabet| GOOGL
-Amazon| AMZN
-NVIDIA| NVDA
-Tesla| TSLA
-
-The architecture is intended to support additional companies and potentially other markets in future development.
+Component| Description| Status
+V2| Multi-stock forecasting foundation| Implemented
+V2 Model Registry| Model availability and metadata| Implemented
+V2 Evaluation| Leakage-conscious walk-forward evaluation| Implemented
+Prediction Freshness| Prediction metadata and freshness tracking| Implemented
+FastAPI Backend| Prediction-serving infrastructure| Implemented
+Frontend| Interactive prediction interface| Implemented
+V3| Multi-horizon forecasting experiments| Experimental
+V3 Feature Research| Expanded feature engineering and comparisons| Experimental
 
 ---
 
-4. Planned Technical Features
+V2 — Multi-Stock Forecasting Foundation
 
-A. Market Data
+The V2 system established the core forecasting infrastructure.
 
-- Historical stock prices
-- Open, high, low and close values
-- Trading volume
-- Multiple stock support
+Dataset
 
-B. Technical Indicators
+- Historical data covering 503 S&P 500 stock symbols.
+- 499 trained V2 models.
+- Four symbols had insufficient historical data for model training.
+- Historical price and volume information used for feature engineering.
 
-Potential indicators include:
+Machine Learning Model
 
-- Simple Moving Average (SMA)
-- Exponential Moving Average (EMA)
-- Relative Strength Index (RSI)
-- Moving Average Convergence Divergence (MACD)
-- Volatility
-- Momentum indicators
+V2 uses Random Forest Regression to estimate next-day stock returns.
 
-C. Forecasting
+The target variable is:
 
-The intended forecasting horizons include:
+[
+R_{t+1}=\frac{Close_{t+1}}{Close_t}-1
+]
 
-- Short-term forecasting
-- 7-day forecasting
-- 30-day forecasting
+The model uses 24 engineered features derived from historical price, volume, momentum, moving averages, and volatility information.
 
-Where appropriate, prediction ranges may be explored rather than presenting a single estimated price as certain.
+Feature Engineering
 
-D. Visualization
+The original 24 features include:
 
-The planned dashboard aims to support:
+- Moving averages: MA5, MA20, MA50.
+- Price-to-moving-average relationships.
+- Historical return lags.
+- Rolling return statistics.
+- Volatility measurements.
+- Volume changes and relative volume.
+- RSI (14).
+- MACD, MACD signal, and MACD histogram.
 
-- Stock selection
-- Historical price visualization
-- Technical indicator analysis
-- Forecast visualization
-- Predicted-versus-actual comparisons
-- Model evaluation metrics
+Evaluation
 
-These are development objectives, not a claim that every feature is currently implemented.
+The project incorporates five-fold walk-forward evaluation rather than relying exclusively on training-set performance.
 
----
+Evaluation metrics include:
 
-5. System Architecture
-
-The intended architecture consists of several interconnected components:
-
-           Frontend
-          React Web App
-                |
-                v
-             Backend
-            FastAPI
-                |
-       +--------+--------+
-       |        |        |
-       v        v        v
-    Market   Feature  Database
-     Data     Engine
-       |        |
-       +--------+
-                |
-                v
-       Machine Learning
-            Models
-                |
-                v
-       Forecast Generation
-                |
-                v
-        Evaluation & Analysis
-                |
-                v
-          Visualization
-
-The architecture is designed to separate data acquisition, feature engineering, model development, forecasting and visualization.
+- Mean Absolute Error (MAE).
+- Root Mean Squared Error (RMSE).
+- Fold-level performance.
+- Comparison against a naive zero-return baseline.
 
 ---
 
-6. Machine Learning Methodology
+V3 — Multi-Horizon Forecasting
 
-The general research pipeline follows:
+V3 expands the forecasting architecture to investigate predictions across three different time horizons.
 
-Historical Market Data
-          |
-          v
-     Data Cleaning
-          |
-          v
-   Feature Engineering
-          |
-          v
- Train / Validation / Test
-          |
-          v
-     Model Training
-          |
-          v
- Historical Backtesting
-          |
-          v
- Performance Evaluation
-          |
-          v
-  Forecast Generation
-          |
-          v
-     Visualization
+Horizon| Forecast target
+1-day| Next trading-day return
+5-day| Five-trading-day return
+20-day| Twenty-trading-day return
 
-Time-Series Evaluation
+The target for a horizon (h) is:
 
-A key consideration is avoiding data leakage.
+[
+R_{t+h}=\frac{Close_{t+h}}{Close_t}-1
+]
 
-Financial observations are time-dependent. Therefore, model evaluation should respect chronological order rather than randomly mixing past and future observations.
+V3 uses the original V2 features as its baseline and introduces an expanded feature set for experimentation.
 
-The objective is to evaluate models on observations occurring after their training period, providing a more meaningful assessment of forecasting performance.
+Expanded Feature Engineering
 
----
+Eight additional features were introduced:
 
-7. Repository Structure
+1. 10-day return.
+2. 20-day return.
+3. 30-day return.
+4. 40-day return.
+5. Volume relative to MA50.
+6. MA20 relative to MA50.
+7. Normalized MACD.
+8. Volatility ratio.
 
-The repository is organized into the following development areas:
+This produces an experimental 32-feature configuration.
 
-AVA-AI_MODEL-2/
-|
-|-- backend/
-|-- frontend/
-|-- models/
-|-- data/
-|-- notebooks/
-|-- README.md
+Walk-Forward Evaluation
 
-Each directory represents a separate part of the project's development structure. Refer to the actual source files for the current implementation details.
+V3 uses five chronological test windows, each containing 60 observations.
 
----
+Horizon-specific training gaps are applied to reduce target leakage between training and testing periods.
 
-8. Limitations
+The initial multi-horizon implementation and feature experiments use AAPL as the research dataset.
 
-Stock-price forecasting presents several fundamental challenges:
+Initial Baseline Results
 
-- Historical patterns may not persist.
-- Financial markets are affected by unpredictable events.
-- Models can overfit historical observations.
-- Forecast accuracy can vary across companies and time periods.
-- Backtesting results do not guarantee future performance.
+Horizon| Model MAE| Naive MAE
+1-day| 0.01247| 0.01106
+5-day| 0.03740| 0.02976
+20-day| 0.08745| 0.06262
 
-The project is intended to explore these challenges through experimentation rather than claim reliable market prediction.
+These are initial experimental results, not evidence of a profitable forecasting strategy.
 
----
+The baseline model currently does not outperform the zero-return benchmark on MAE across these three horizons.
 
-9. Future Development
+Feature Comparison
 
-Potential future improvements include:
+The 24-feature baseline was compared with the expanded 32-feature model using identical chronological test folds.
 
-- Expanding the supported stock universe.
-- Experimenting with additional machine-learning models.
-- Improving feature engineering.
-- Comparing forecasting approaches across different time horizons.
-- Strengthening chronological backtesting.
-- Improving model evaluation and visualization.
-- Developing a more comprehensive interactive dashboard.
+The experiment found:
+
+- No consistent improvement in prediction error from the expanded feature set.
+- A small improvement in aggregate directional accuracy for the 1-day horizon.
+- Slightly worse aggregate error for the 5-day horizon.
+- Worse aggregate error and directional accuracy for the 20-day horizon.
+
+Consequently, the expanded feature set has not been promoted as a replacement for the original baseline.
+
+Feature Importance Research
+
+A separate diagnostic was implemented to inspect Random Forest feature importance using training data from the final walk-forward fold.
+
+The experiment indicated that the original V2 features account for most of the model's impurity-based importance across all three horizons.
+
+Feature importance is treated as a diagnostic rather than proof of out-of-sample predictive value.
 
 ---
 
-10. Project Purpose
+Technology Stack
 
-AVA-AI_MODEL-2 is part of my broader exploration of machine learning, data science and intelligent systems.
-
-Through this project, I aim to develop practical experience in:
-
-- Python-based machine learning
-- Financial time-series processing
-- Feature engineering
-- Model experimentation
-- Quantitative evaluation
-- Software architecture
-
-The long-term goal is to build a transparent experimental platform for studying machine-learning approaches to financial forecasting.
+Technology| Purpose
+Python| Core development
+Pandas| Data processing
+NumPy| Numerical computation
+Scikit-learn| Machine learning
+Random Forest Regressor| Return forecasting
+Joblib| Model serialization
+FastAPI| Backend API
+Git and GitHub| Version control
 
 ---
 
-Developed as an independent educational and research project.
+Research and Engineering Principles
+
+AVA-AI follows several important development principles:
+
+- Chronological evaluation: Testing respects the temporal structure of financial data.
+- Leakage awareness: Future target information must not enter model training features.
+- Baseline comparison: New models are compared against simple reference approaches.
+- Reproducibility: Fixed random seeds and documented evaluation procedures are used.
+- Model separation: Experimental V3 models are kept separate from the established V2 model artifacts.
+- Evidence-based development: New features are not automatically considered improvements.
+
+---
+
+Current Limitations
+
+AVA-AI remains an experimental forecasting system.
+
+Known limitations include:
+
+- Initial V3 forecasting results do not outperform the naive zero-return baseline.
+- V3 multi-horizon research has so far focused on AAPL.
+- The expanded feature set has not demonstrated consistent improvements.
+- Financial markets are affected by events and variables not represented in the current feature set.
+- Historical evaluation does not guarantee future forecasting performance.
+- No live-trading profitability has been established.
+
+The system should not be interpreted as a financial advisory service or a proven trading strategy.
+
+---
+
+Future Development Roadmap
+
+Planned research and engineering directions include:
+
+1. Out-of-sample permutation feature importance.
+2. Further investigation of feature relevance and redundancy.
+3. Improved multi-horizon forecasting performance.
+4. Testing across additional stocks and asset classes.
+5. Alternative machine-learning architectures.
+6. Improved model evaluation and robustness testing.
+7. Expansion of the asset universe beyond individual equities.
+8. Further development of the prediction interface and backend infrastructure.
+
+These are research directions, not completed capabilities.
+
+---
+
+Project Philosophy
+
+AVA-AI is built around an iterative engineering approach:
+
+Build → Evaluate → Investigate → Improve → Validate
+
+A more complex model is not necessarily a better model. Every proposed improvement must demonstrate measurable value through appropriate testing.
+
+The long-term objective is to develop a more robust, scalable, and scientifically evaluated financial time-series forecasting system.
+
+---
+
+Project: AVA-AI — Alpha Von Antaraxia
+Repository: "AVA-AI_MODEL-2" (https://github.com/AlphaVonAntraxia/AVA-AI_MODEL-2)
+Development: Independent machine-learning research project

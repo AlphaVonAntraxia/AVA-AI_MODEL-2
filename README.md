@@ -1,124 +1,238 @@
-# AVA-AI_MODEL-2
-{Timeline: Model 1 (AVA-AI_model-1) built Sept-Dec 2025. Model 2 development began around April 2026 locally and was uploaded to GitHub in September 2026.}
+AVA-AI_MODEL-2
 
-The goal of this project is to build a machine learning based platform that retrieve data for publicly traded companies, analyze historical price behaviours and relevant financial indicators. And generate forecast for future stockprice
-The initial version will focus on major publicly traded companies such as Apple, Microsoft, Alphabet, Amazon, NVIDIA, and Tesla. The architecture will be designed so that additional stocks and markets can be supported in the future.
-This project is intended as a research and educational forecasting system. Stock-market predictions are inherently uncertain, and model outputs should not be interpreted as guaranteed future prices or financial advice.
+Machine Learning | Financial Time-Series Forecasting | Quantitative Research
 
-Objectives 
-1) The main objectives of the project are to:
-2) Retrieve current and historical stock-market data.
-3) Process and clean financial time-series data.
-4) Engineer useful features from historical market information.
-5) Develop machine-learning models for stock-price forecasting.
-6) Evaluate models using historical backtesting.
-7) Visualize historical prices and model predictions.
-8) Provide forecast ranges and model evaluation metrics.
-9) Build a scalable architecture that can support multiple stocks.
-10)Continuously improve the forecasting methodology as the project develops.
+AVA-AI_MODEL-2 is a machine-learning research project focused on financial time-series analysis and stock-price forecasting.
 
-Planned Features 
+The project explores how historical market data, feature engineering and machine-learning models can be used to investigate patterns in financial markets and generate forecasts across multiple time horizons.
 
-(A)Market Data
-Current/latest available stock price
-Historical price data
-Trading volume
-Open, high, low, and close prices
-Support for multiple stocks
-Expandable support for additional markets
+It builds upon the earlier AVA-AI_MODEL-1 project, with an emphasis on improving the forecasting pipeline, experimentation and evaluation methodology.
 
-(B)Technical Analysis
-Potential features include:
-Moving averages
-Exponential moving averages
-Relative Strength Index (RSI)
-MACD
-Volatility
-Momentum
-Trading volume indicators
+«This is an educational and research project. Financial markets are inherently uncertain, and model predictions are not guaranteed future prices or financial advice.»
 
-(C)Forecasting
-The platform is intended to provide forecasts for multiple horizons, such as:
-Short-term forecasts
-7-day forecasts
-30-day forecasts
-Where appropriate, the system will provide an estimated prediction range rather than presenting a single predicted price as certain.
+---
 
-(D)Dashboard
-The planned dashboard will allow users to:
-Search for a stock.
-View its current/latest available market price.
-Explore historical price data.
-View technical indicators.
-Generate forecasts.
-Compare predicted and actual prices.
-Review model performance.
+1. Project Timeline
 
-Initial Stocks
-The first development phase will use a small set of highly traded companies for testing:
-Company
-Ticker
-Apple - AAPL
-Microsoft - MSFT
-Alphabet - GOOGL
-Amazon - AMZN
-NVIDIA - NVDA
-Tesla - TSLA
-The system will eventually be expanded to support additional stocks dynamically.
+Version| Development
+AVA-AI_MODEL-1| September–December 2025
+AVA-AI_MODEL-2| Development began around April 2026
+GitHub publication| September 2026
 
+---
 
-System Architecture
-The initial architecture is planned around four major components:
+2. Project Objectives
 
-─────────────────────┐
-                 │     Frontend        │
-                 │  React Web App      │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │      Backend        │
-                 │    FastAPI API      │
-                 └──────────┬──────────┘
-                            │
-              ┌─────────────┼─────────────┐
-              │             │             │
-              ▼             ▼             ▼
-        Market Data     Feature Engine   Database
-              │             │
-              └─────────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │   ML Forecasting    │
-                 │       Models        │
-                 └──────────┬──────────┘
-                            │
-                            ▼
-                 ┌─────────────────────┐
-                 │     Predictions     │
-                 │   + Evaluation      │
-                 └─────────────────────┘
+The main objectives are:
 
+- Retrieve historical stock-market data.
+- Clean and process financial time-series datasets.
+- Engineer features from historical market information.
+- Develop machine-learning forecasting models.
+- Evaluate models using historical testing.
+- Visualize historical data and model predictions.
+- Investigate forecasting performance across different horizons.
+- Build an expandable architecture supporting multiple stocks.
 
-Machine Learning Methodology
-The forecasting pipeline will generally follow this process:
-Market Data
-     ↓
-Data Cleaning
-     ↓
-Feature Engineering
-     ↓
-Train / Validation / Test Split
-     ↓
-Model Training
-     ↓
-Historical Backtesting
-     ↓
-Performance Evaluation
-     ↓
-Forecast Generation
-     ↓
-Dashboard Visualization
-Special care will be taken to avoid data leakage, particularly because financial time-series data is time-dependent.
-Models will be evaluated on data that occurs after the training period rather than randomly mixing historical observations between training and testing datasets.
+---
+
+3. Research Scope
+
+The initial research focuses on publicly traded companies, including:
+
+Company| Ticker
+Apple| AAPL
+Microsoft| MSFT
+Alphabet| GOOGL
+Amazon| AMZN
+NVIDIA| NVDA
+Tesla| TSLA
+
+The architecture is intended to support additional companies and potentially other markets in future development.
+
+---
+
+4. Planned Technical Features
+
+A. Market Data
+
+- Historical stock prices
+- Open, high, low and close values
+- Trading volume
+- Multiple stock support
+
+B. Technical Indicators
+
+Potential indicators include:
+
+- Simple Moving Average (SMA)
+- Exponential Moving Average (EMA)
+- Relative Strength Index (RSI)
+- Moving Average Convergence Divergence (MACD)
+- Volatility
+- Momentum indicators
+
+C. Forecasting
+
+The intended forecasting horizons include:
+
+- Short-term forecasting
+- 7-day forecasting
+- 30-day forecasting
+
+Where appropriate, prediction ranges may be explored rather than presenting a single estimated price as certain.
+
+D. Visualization
+
+The planned dashboard aims to support:
+
+- Stock selection
+- Historical price visualization
+- Technical indicator analysis
+- Forecast visualization
+- Predicted-versus-actual comparisons
+- Model evaluation metrics
+
+These are development objectives, not a claim that every feature is currently implemented.
+
+---
+
+5. System Architecture
+
+The intended architecture consists of several interconnected components:
+
+           Frontend
+          React Web App
+                |
+                v
+             Backend
+            FastAPI
+                |
+       +--------+--------+
+       |        |        |
+       v        v        v
+    Market   Feature  Database
+     Data     Engine
+       |        |
+       +--------+
+                |
+                v
+       Machine Learning
+            Models
+                |
+                v
+       Forecast Generation
+                |
+                v
+        Evaluation & Analysis
+                |
+                v
+          Visualization
+
+The architecture is designed to separate data acquisition, feature engineering, model development, forecasting and visualization.
+
+---
+
+6. Machine Learning Methodology
+
+The general research pipeline follows:
+
+Historical Market Data
+          |
+          v
+     Data Cleaning
+          |
+          v
+   Feature Engineering
+          |
+          v
+ Train / Validation / Test
+          |
+          v
+     Model Training
+          |
+          v
+ Historical Backtesting
+          |
+          v
+ Performance Evaluation
+          |
+          v
+  Forecast Generation
+          |
+          v
+     Visualization
+
+Time-Series Evaluation
+
+A key consideration is avoiding data leakage.
+
+Financial observations are time-dependent. Therefore, model evaluation should respect chronological order rather than randomly mixing past and future observations.
+
+The objective is to evaluate models on observations occurring after their training period, providing a more meaningful assessment of forecasting performance.
+
+---
+
+7. Repository Structure
+
+The repository is organized into the following development areas:
+
+AVA-AI_MODEL-2/
+|
+|-- backend/
+|-- frontend/
+|-- models/
+|-- data/
+|-- notebooks/
+|-- README.md
+
+Each directory represents a separate part of the project's development structure. Refer to the actual source files for the current implementation details.
+
+---
+
+8. Limitations
+
+Stock-price forecasting presents several fundamental challenges:
+
+- Historical patterns may not persist.
+- Financial markets are affected by unpredictable events.
+- Models can overfit historical observations.
+- Forecast accuracy can vary across companies and time periods.
+- Backtesting results do not guarantee future performance.
+
+The project is intended to explore these challenges through experimentation rather than claim reliable market prediction.
+
+---
+
+9. Future Development
+
+Potential future improvements include:
+
+- Expanding the supported stock universe.
+- Experimenting with additional machine-learning models.
+- Improving feature engineering.
+- Comparing forecasting approaches across different time horizons.
+- Strengthening chronological backtesting.
+- Improving model evaluation and visualization.
+- Developing a more comprehensive interactive dashboard.
+
+---
+
+10. Project Purpose
+
+AVA-AI_MODEL-2 is part of my broader exploration of machine learning, data science and intelligent systems.
+
+Through this project, I aim to develop practical experience in:
+
+- Python-based machine learning
+- Financial time-series processing
+- Feature engineering
+- Model experimentation
+- Quantitative evaluation
+- Software architecture
+
+The long-term goal is to build a transparent experimental platform for studying machine-learning approaches to financial forecasting.
+
+---
+
+Developed as an independent educational and research project.
